@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti 🌙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Quicksand:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #050505, #0a1128, #1c2541) no-repeat center center fixed;
+            background-size: cover;
+            color: #e0e1dd;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease;
+        }
+
+        #btn-entrar {
+            padding: 15px 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            background: transparent;
+            color: #f1d302;
+            border: 2px solid #f1d302;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        section {
+            min-height: 75vh; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .full-screen {
+            height: 100vh;
+        }
+
+        .content {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: 
+                opacity 2s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 800px;
+        }
+
+        .visible .content {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .moon {
+            font-size: 80px;
+            filter: drop-shadow(0 0 20px #fffce1);
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #f1d302; 
+        }
+
+        p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .highlight {
+            color: #f1d302;
+            font-weight: 500;
+        }
+
+        .final-phrase {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #fff;
+            margin-top: 100px; 
+            text-shadow: 0 0 10px #fff, 0 0 20px #f1d302;
+            animation: illumination 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes illumination {
+            from { opacity: 0.8; text-shadow: 0 0 10px #fff, 0 0 20px #f1d302; }
+            to { opacity: 1; text-shadow: 0 0 20px #fff, 0 0 30px #f1d302, 0 0 40px #f1d302; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button id="btn-entrar" onclick="iniciar()">🌙 Ver mensaje</button>
+    </div>
+
+    <audio id="musica" loop preload="auto">
+        <source src="https://raw.githubusercontent.com/infoviajes15-eng/Estrellas/main/With%20you%20(Inst.).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="stars-container" id="stars"></div>
+
+    <section class="reveal full-screen">
+        <div class="content">
+            <div class="moon">🌙</div>
+            <h1>La luna está hermosa, ¿no?</h1>
+            <div class="scroll-down">Desliza suavemente hacia abajo...</div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="content">
+            <p>Dicen que esa fue la forma en la que el escritor japonés <span class="highlight">Natsume Sōseki</span> propuso traducir <i>"I love you"</i>.</p>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="content">
+            <p>En Japón, el amor se insinúa, se cuida,<br> se nombra con gestos y se siente.</p>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="content">
+            <p>Y esta frase se convirtió en una manera poética de confesar <br> lo más profundo del corazón.</p>
+        </div>
+    </section>
+
+    <section class="reveal full-screen" style="padding-bottom: 120px;">
+        <div class="content">
+            <p>
+                Así que...<br>
+                Cuando miremos juntas al cielo,<br>
+                y la luna nos acompañe en silencio,<br>
+                quizás entiendas que en ese instante<br>
+                todo lo que siento por ti...
+            </p>
+            <p style="font-size: 1.8rem;">
+                <span class="highlight">está brillando ahí</span>
+            </p>
+            <div class="final-phrase">Te amo mi luna brillante</div>
+        </div>
+    </section>
+
+    <script>
+        function iniciar() {
+            const overlay = document.getElementById('overlay');
+            const musica = document.getElementById('musica');
+            musica.play().catch(e => console.log("Audio play blocked"));
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.display = 'none'; }, 1500);
+        }
+
+        const container = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 2 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = '#fff';
+            star.style.borderRadius = '50%';
+            star.style.opacity = Math.random();
+            container.appendChild(star);
+        }
+
+        const sections = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { 
+            threshold: 0.25,
+            rootMargin: "0px 0px -100px 0px"
+        });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+
+</body>
+</html>
